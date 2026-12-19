@@ -1,0 +1,282 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-deep-blue: #040b1e;
+    --surface-card: #0a193d;
+    --text-main: #f8fafc;
+    --text-muted: #93c5fd;
+    --accent-blue: #38bdf8;
+    --accent-cyan: #00d4ff;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-deep-blue);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: #040b1e;
+    color: var(--text-main);
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+@keyframes flowRight {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes flowLeft {
+  from {
+    transform: translate3d(0%, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes flowDown {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+@keyframes flowUp {
+  from {
+    transform: translate3d(0, 0%, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes rotateGlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scanLaserCarrier {
+  0% {
+    transform: translate3d(0, 0%, 0);
+  }
+  50% {
+    transform: translate3d(0, 97%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+/* Lightweight 4px Fixed Mobile Screen Edge RGB Lights (Red, Green, Blue) */
+.edge-rgb-frame {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.edge-strip {
+  position: absolute;
+  overflow: hidden;
+  contain: strict;
+}
+
+.edge-strip-top {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+
+.edge-strip-bottom {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+
+.edge-strip-left {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+}
+
+.edge-strip-right {
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 4px;
+}
+
+.edge-track-h {
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #ff0044 0%,
+    #00ff88 16.6%,
+    #0099ff 33.3%,
+    #ff0044 50%,
+    #00ff88 66.6%,
+    #0099ff 83.3%,
+    #ff0044 100%
+  );
+  will-change: transform;
+}
+
+.edge-track-v {
+  width: 100%;
+  height: 200%;
+  background: linear-gradient(
+    180deg,
+    #ff0044 0%,
+    #00ff88 16.6%,
+    #0099ff 33.3%,
+    #ff0044 50%,
+    #00ff88 66.6%,
+    #0099ff 83.3%,
+    #ff0044 100%
+  );
+  will-change: transform;
+}
+
+.edge-anim-right {
+  animation: flowRight 3.6s linear infinite;
+}
+
+.edge-anim-left {
+  animation: flowLeft 3.6s linear infinite;
+}
+
+.edge-anim-down {
+  animation: flowDown 3.6s linear infinite;
+}
+
+.edge-anim-up {
+  animation: flowUp 3.6s linear infinite;
+}
+
+.fullscreen-app-surface {
+  min-height: 100dvh;
+  width: 100%;
+  padding: 4px;
+  background: linear-gradient(180deg, #102f6e 0%, #08173b 52%, #040b1e 100%);
+}
+
+/* Inner Scanner GPU-composited rotating electric-blue & white frame */
+.led-frame {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin-inline: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 26px;
+  padding: 4px;
+  overflow: hidden;
+  isolation: isolate;
+  contain: layout style paint;
+  transform: translateZ(0);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+}
+
+.led-frame::before {
+  content: '';
+  position: absolute;
+  inset: -24%;
+  z-index: -1;
+  background: conic-gradient(
+    #ffffff 0deg,
+    #38bdf8 40deg,
+    #1d4ed8 95deg,
+    #0b1d4d 150deg,
+    #ffffff 185deg,
+    #00e5ff 225deg,
+    #2563eb 285deg,
+    #0b1d4d 330deg,
+    #ffffff 360deg
+  );
+  will-change: transform;
+  animation: rotateGlow 3.2s linear infinite;
+}
+
+.black-scanner-box {
+  width: 100%;
+  height: 100%;
+  background: #030712;
+  border-radius: 22px;
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.laser-track {
+  position: absolute;
+  inset: 8%;
+  pointer-events: none;
+  z-index: 15;
+  overflow: hidden;
+}
+
+.laser-carrier {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  animation: scanLaserCarrier 2.6s ease-in-out infinite;
+}
+
+.laser-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, #38bdf8, #e0f2fe, #00d4ff, transparent);
+}
+
+.neon-gradient-text {
+  background: linear-gradient(90deg, #e0f2fe, #38bdf8, #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.owner-blue-text {
+  background: linear-gradient(90deg, #7dd3fc, #38bdf8, #00d4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge-anim-right,
+  .edge-anim-left,
+  .edge-anim-down,
+  .edge-anim-up,
+  .led-frame::before,
+  .laser-carrier {
+    animation: none;
+  }
+  .laser-carrier {
+    transform: translate3d(0, 48%, 0);
+  }
+}

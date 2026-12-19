@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Code Scanner Pro</title>
+    <meta name="description" content="Scan QR images or camera, or create &amp; download codes. Created by Mr Waqas Gujjar owner." />
+    <meta property="og:title" content="QR Code Scanner Pro" />
+    <meta property="og:description" content="Scan QR images or camera, or create &amp; download codes." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <!-- Browser-ready QR Decoder & QR Generator libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="fullscreen-app-surface">
+      <!-- Lightweight 4px GPU RGB Mobile Screen Edge Lights -->
+      <div class="edge-rgb-frame" aria-hidden="true">
+        <div class="edge-strip edge-strip-top"><div class="edge-track-h edge-anim-right"></div></div>
+        <div class="edge-strip edge-strip-right"><div class="edge-track-v edge-anim-down"></div></div>
+        <div class="edge-strip edge-strip-bottom"><div class="edge-track-h edge-anim-left"></div></div>
+        <div class="edge-strip edge-strip-left"><div class="edge-track-v edge-anim-up"></div></div>
+      </div>
+
+      <main class="main-wrap">
+        <div class="app-column">
+          <!-- Header -->
+          <header class="app-header">
+            <p class="owner-blue-text">Create this app by Mr Waqas Gujjar owner</p>
+            <h1 class="neon-gradient-text">QR Code Scanner Pro</h1>
+            <p class="subtitle">Scan QR images or camera, or create &amp; download codes</p>
+          </header>
+
+          <!-- Mode Switcher Tabs -->
+          <div class="tabs" role="tablist" aria-label="Scanner mode">
+            <button type="button" role="tab" id="tabUpload" class="tab-btn active" aria-selected="true">
+              Upload Image
+            </button>
+            <button type="button" role="tab" id="tabCamera" class="tab-btn" aria-selected="false">
+              Live Camera
+            </button>
+            <button type="button" role="tab" id="tabCreate" class="tab-btn" aria-selected="false">
+              Create QR
+            </button>
+          </div>
+
+          <input type="file" id="fileInput" accept="image/*" class="hidden" aria-hidden="true" />
+
+          <!-- Glowing Blue & White Rotating Scanner / Generator Frame -->
+          <div class="led-frame">
+            <div
+              id="scannerBox"
+              class="black-scanner-box is-clickable"
+              role="button"
+              tabindex="0"
+              aria-label="Open gallery to choose QR image"
+            >
+              <!-- Smooth GPU Laser Line -->
+              <div id="laserTrack" class="laser-track" aria-hidden="true">
+                <div class="laser-carrier">
+                  <div class="laser-line"></div>
+                </div>
+              </div>
+
+              <!-- Upload Empty State -->
+              <div id="uploadPlaceholder" class="viewport-state">
+                <div class="state-icon">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                </div>
+                <h2 id="uploadTitle">Tap to Open Gallery</h2>
+                <p>Pick a QR photo (PNG, JPG, WebP) to decode instantly</p>
+              </div>
+
+              <!-- Uploaded Image Preview -->
+              <div id="previewContainer" class="preview-container hidden">
+                <img id="previewImg" alt="Uploaded QR code preview" referrerpolicy="no-referrer" />
+                <div class="preview-scrim">
+                  <span>Tap photo to pick another</span>
+                </div>
+              </div>
+
+              <!-- Live Camera Video (kept mounted for mobile autoplay) -->
+              <video id="cameraVideo" class="camera-video hidden" autoplay playsinline muted></video>
+
+              <!-- Camera Ready State -->
+              <div id="cameraPlaceholder" class="viewport-state hidden">
+                <div class="state-icon">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                    <circle cx="12" cy="13" r="3" />
+                  </svg>
+                </div>
+                <h2 id="cameraTitle">Camera Ready</h2>
+                <p>Point your lens at any QR code to decode automatically</p>
+              </div>
+
+              <!-- Create QR Preview -->
+              <div id="createPreviewContainer" class="create-preview-container hidden">
+                <div id="generatedQrCard" class="qr-white-card hidden">
+                  <img id="generatedQrImg" alt="Generated QR code ready to download or scan" referrerpolicy="no-referrer" />
+                </div>
+                <div id="createEmptyState" class="viewport-state">
+                  <svg class="muted-qr-icon" viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="5" height="5" x="3" y="3" rx="1" />
+                    <rect width="5" height="5" x="16" y="3" rx="1" />
+                    <rect width="5" height="5" x="3" y="16" rx="1" />
+                    <path d="M21 16h-3a2 2 0 0 0-2 2v3" />
+                    <path d="M21 21v.01" />
+                    <path d="M12 7v3a2 2 0 0 1-2 2H7" />
+                    <path d="M3 12h.01" />
+                    <path d="M12 3h.01" />
+                    <path d="M12 16v.01" />
+                    <path d="M16 12h1" />
+                    <path d="M21 12v.01" />
+                    <path d="M12 21v-1" />
+                  </svg>
+                  <p>Type a number or link below to create QR</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upload Action Button -->
+          <div id="uploadControls" class="frame-controls">
+            <button type="button" id="openGalleryBtn" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <span id="openGalleryLabel">Open Gallery</span>
+            </button>
+          </div>
+
+          <!-- Camera Action Buttons -->
+          <div id="cameraControls" class="frame-controls hidden">
+            <button type="button" id="toggleCameraBtn" class="btn btn-primary">
+              <span id="toggleCameraLabel">Start Camera</span>
+            </button>
+            <button type="button" id="flipCameraBtn" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5" />
+                <path d="M13 5h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5" />
+                <circle cx="12" cy="12" r="3" />
+                <path d="m18 22-3-3 3-3" />
+                <path d="m6 2 3 3-3 3" />
+              </svg>
+              <span>Flip Camera</span>
+            </button>
+          </div>
+
+          <!-- Inline Error Alert -->
+          <div id="errorBox" class="error-box hidden" role="alert">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <span id="errorText"></span>
+          </div>
+
+          <!-- Create QR Panel -->
+          <section id="createPanel" class="create-panel hidden" aria-label="Create QR code">
+            <div class="preset-row">
+              <button type="button" class="preset-btn active" data-preset="9842105573">Sample Number</button>
+              <button type="button" class="preset-btn" data-preset="https://example.com/verify/4820">Website Link</button>
+              <button type="button" class="preset-btn" data-preset="WIFI:T:WPA;S:StudioGuest;P:BluePass2026;;">Wi-Fi Login</button>
+            </div>
+
+            <div class="input-group">
+              <div class="input-label-row">
+                <label for="qrGeneratorInput">Enter Number, Link, or Text</label>
+                <span id="charCount" class="char-count">10 chars</span>
+              </div>
+              <textarea
+                id="qrGeneratorInput"
+                rows="3"
+                placeholder="Type numbers, a URL, or any message..."
+              >9842105573</textarea>
+            </div>
+
+            <div class="panel-actions">
+              <button type="button" id="downloadQrBtn" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span id="downloadQrLabel">Download QR</span>
+              </button>
+              <button type="button" id="testScanBtn" class="btn btn-secondary">
+                <span>Test Scan</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Result & Recent Scans Panel -->
+          <section id="resultSection" class="result-section">
+            <div id="resultCard" class="result-card hidden">
+              <div class="result-header">
+                <div>
+                  <h2 class="result-heading">Extracted Code / Number</h2>
+                  <p id="resultMeta" class="result-meta"></p>
+                </div>
+                <button type="button" id="clearResultBtn" class="icon-btn" aria-label="Clear extracted result">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              <div id="resultValue" class="result-value"></div>
+              <div id="wifiDetails" class="wifi-details hidden"></div>
+
+              <div class="panel-actions">
+                <button type="button" id="copyResultBtn" class="btn btn-primary">
+                  <span id="copyResultLabel">Copy Result</span>
+                </button>
+                <a id="actionLinkBtn" href="#" class="btn btn-secondary hidden">
+                  <span id="actionLinkLabel">Open Link</span>
+                </a>
+              </div>
+            </div>
+
+            <div id="historyBlock" class="history-block hidden">
+              <div class="history-bar">
+                <button type="button" id="toggleHistoryBtn" class="history-toggle" aria-expanded="false">
+                  <span id="historyTitle">Recent Scans (0)</span>
+                  <span id="historyChevron" aria-hidden="true">▾</span>
+                </button>
+                <button type="button" id="clearHistoryBtn" class="clear-history-btn hidden">
+                  Clear
+                </button>
+              </div>
+              <ul id="historyList" class="history-list hidden"></ul>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "QR Code Scanner Pro",
+  "description": "Upload a QR image or scan with your live camera to extract links, codes, and numbers.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
